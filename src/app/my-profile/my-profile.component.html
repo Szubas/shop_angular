@@ -1,0 +1,5 @@
+<div class="my-profile">
+    <button mat-flat-button color="primary" *ngIf="admin" (click)="openQueryModal()">Add new product</button>
+    <button mat-flat-button color="warn" (click)="onAccountDelete()">Remove account</button>
+    <button mat-flat-button color="accent" (click)="onAccountDeactive()">Deactive account</button>
+</div>

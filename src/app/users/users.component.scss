@@ -1,0 +1,35 @@
+.table {
+  &__container {
+    max-width: 100px;
+    text-align: center;
+    &__btn {
+      cursor: pointer;
+    }
+  }
+
+  input {
+    background: none;
+    border: none;
+    border-bottom: 1px solid white;
+    color: white;
+    font-size: 15px;
+    padding: 5px;
+    outline: none !important;
+  }
+}
+
+.users {
+  display: flex;
+  flex-direction: column;
+  margin: 20px;
+
+  &__btn{
+    width: 10vw;
+    margin: 20px;
+  }
+
+  &__filter {
+    width: 50vw;
+    margin: 20px;
+  }
+}

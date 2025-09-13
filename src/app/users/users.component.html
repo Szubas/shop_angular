@@ -1,0 +1,57 @@
+<div class="users">
+  <button mat-flat-button color="primary" (click)="onEditMode()" class="users__btn">
+    {{ editMode ? "Save changes" : "Edit mode" }}
+  </button>
+  <mat-form-field class="users__filter">
+    <mat-label>Filter</mat-label>
+    <input matInput (keyup)="filteredResults(filter.value)" #filter>
+  </mat-form-field>
+  <table mat-table [dataSource]="filteredUsers" class="mat-elevation-z8" class="table" matSort (matSortChange)="sortData($event)">
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header="email">Email</th>
+      <td mat-cell *matCellDef="let element">{{ element.email }}</td>
+    </ng-container>
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header="name">Name</th>
+      <td mat-cell *matCellDef="let element">
+        <input type="text" [defaultValue]="element.name" *ngIf="editMode" />
+        <a *ngIf="!editMode"> {{ element.name }}</a>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="lastname">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header="lastname">Lastame</th>
+      <td mat-cell *matCellDef="let element">
+        <input type="text" [defaultValue]="element.lastName" *ngIf="editMode" />
+        <a *ngIf="!editMode"> {{ element.lastName }}</a>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="role">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header="role">Role</th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.role }}
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="isactive">
+      <th mat-header-cell *matHeaderCellDef>Active</th>
+      <td mat-cell *matCellDef="let element">
+        <mat-slide-toggle
+          (change)="onToggleBtn(element.isActive, element)"
+          [(ngModel)]="element.isActive"
+        ></mat-slide-toggle>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="delete">
+      <th mat-header-cell *matHeaderCellDef class="table__container">
+        Delete Account
+      </th>
+      <td mat-cell *matCellDef="let element" class="table__container">
+        <a class="table__container__btn" (click)="onDelete(element)">
+          <mat-icon>delete_outline</mat-icon>
+        </a>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+</div>

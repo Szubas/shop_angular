@@ -1,0 +1,6 @@
+.category-items-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 400px));
+    margin: 50px 0;
+    justify-content: space-around;
+}

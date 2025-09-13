@@ -1,0 +1,10 @@
+<div class="cart-item">
+  <div>
+    <p class="cart-item__title">{{ cartItem.title }}</p>
+    <p class="cart-item__cat">{{ cartItem.category }}</p>
+  </div>
+  <p class="cart-item__col">${{ cartItem.price }}</p>
+  <p class="cart-item__col">{{ cartItem.count }}</p>
+  <button class="cart-item__btn" mat-button (click)="onRemoveOne()" color="warn">Remove one</button>
+  <button class="cart-item__btn" mat-button (click)="onRemove()" color="warn">Remove</button>
+</div>

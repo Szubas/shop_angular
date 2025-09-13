@@ -1,0 +1,49 @@
+<div class="login-form">
+  <span>For non API, demo only, login: admin@mail.com, password: admin</span>
+
+  <form class="login-form__content" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <p>Login</p>
+    <mat-form-field>
+      <mat-label>Enter your email</mat-label>
+      <input
+        matInput
+        placeholder="pat@example.com"
+        [formControl]="email"
+        formControlName="email"
+        required
+      />
+      <mat-error *ngIf="email.invalid">{{ getEmailErrorMessage() }}</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Enter your password</mat-label>
+      <input
+        matInput
+        [type]="hide ? 'password' : 'text'"
+        [formControl]="password"
+        formControlName="password"
+        />
+      <button
+        mat-icon-button
+        matSuffix
+        (click)="hide = !hide"
+        [attr.aria-label]="'Hide password'"
+        [attr.aria-pressed]="hide"
+      >
+        <mat-icon>{{ hide ? "visibility_off" : "visibility" }}</mat-icon>
+      </button>
+      <mat-error *ngIf="password.errors?.['required']">{{
+        emptyErrorText
+      }}</mat-error>
+      <mat-error *ngIf="password.errors?.['minlength']">{{
+        passwordErrorText
+      }}</mat-error>
+    </mat-form-field>
+    <button type="submit" mat-flat-button color="primary">LOGIN</button>
+    <a>
+      If you don't have account go to
+      <a routerLink="/register" routerLinkActive="active">
+        <u class="login-form__content__link">register</u>
+      </a>
+    </a>
+  </form>
+</div>

@@ -1,0 +1,17 @@
+<div class="category">
+  <div class="category__title">Categories</div>
+  <div class="category__categories">
+    <div *ngFor="let category of categories; let i = index">
+      <button
+        class="category__categories__btn"
+        mat-flat-button
+        color="primary"
+        (click)="onCategoryBtnClick(category)"
+      >
+        {{ category }}
+      </button>
+    </div>
+  </div>
+  <p *ngIf="choosedCategoryName !== ''">Items from {{choosedCategoryName}} category</p>
+  <app-category-items class="category__items" [category]="choosedCategoryName" [items]="items"></app-category-items>
+</div>

@@ -1,0 +1,29 @@
+.example-spacer{
+    display: flex;
+    flex-direction: row;
+}
+
+.toolbar {
+  position: sticky;
+  width: 100vw;
+  margin: 0;
+  z-index: 2;
+  box-shadow: 0 3px 5px -1px #0003, 0 6px 10px #00000024, 0 1px 18px #0000001f;
+}
+
+.example-button-row{
+    margin-left: 50px;
+    width: 90%;
+    button{
+        margin-right: 20px;
+    }
+}
+
+.menu {
+    background-color: #424242;
+}
+
+a{
+    text-decoration: none;
+    color: white;
+}

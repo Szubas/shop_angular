@@ -1,0 +1,25 @@
+.category {
+  margin-top: 100px;
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  &__items {
+    width: 100vw;
+  }
+
+  &__title {
+    font-size: 20px;
+  }
+
+  &__categories {
+    margin: 20px;
+    display: flex;
+    flex-direction: row;
+
+    &__btn {
+      margin: 20px;
+    }
+  }
+}

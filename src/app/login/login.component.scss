@@ -1,0 +1,37 @@
+.login-form {
+  margin-top: 100px;
+  background-color: #424242;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+
+  p {
+    font-size: 30px;
+    color: whitesmoke;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+
+    a {
+      margin-top: 20px;
+    }
+    
+    &__link {
+      color: rgb(132, 132, 230);
+    }
+
+    &__link:active {
+        color: rgb(21, 21, 226);
+    }
+  }
+
+  a {
+    text-decoration: none;
+    color: whitesmoke;
+  }
+}

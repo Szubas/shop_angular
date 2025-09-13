@@ -1,0 +1,83 @@
+<div class="register-form">
+  <form class="register-form__content" (ngSubmit)="onSubmit()">
+    <p>Register</p>
+    <div class="register-form__content__name">
+      <mat-form-field>
+        <mat-label>Enter your firstname</mat-label>
+        <input matInput required [formControl]="name" />
+        <mat-error *ngIf="name.invalid">{{ emptyErrorText }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Enter your lastname</mat-label>
+        <input matInput required [formControl]="lastname" />
+        <mat-error *ngIf="lastname.invalid">{{ emptyErrorText }}</mat-error>
+      </mat-form-field>
+    </div>
+    <mat-form-field>
+      <mat-label>Enter your email</mat-label>
+      <input
+        matInput
+        placeholder="pat@example.com"
+        [formControl]="email"
+        required
+      />
+      <mat-error *ngIf="email.invalid">{{ getEmailErrorMessage() }}</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Enter your password</mat-label>
+      <input
+        matInput
+        [type]="hide ? 'password' : 'text'"
+        [formControl]="password"
+      />
+      <button
+        mat-icon-button
+        matSuffix
+        (click)="hide = !hide"
+        [attr.aria-label]="'Hide password'"
+        [attr.aria-pressed]="hide"
+      >
+        <mat-icon>{{ hide ? "visibility_off" : "visibility" }}</mat-icon>
+      </button>
+      <mat-error *ngIf="password.errors?.['required']">{{
+        emptyErrorText
+      }}</mat-error>
+      <mat-error *ngIf="password.errors?.['minlength']">{{
+        passwordErrorText
+      }}</mat-error>
+
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Confirm your password</mat-label>
+      <input
+        matInput
+        [type]="hide ? 'password' : 'text'"
+        [formControl]="passwordConfirm"
+      />
+      <button
+        mat-icon-button
+        matSuffix
+        (click)="hide = !hide"
+        [attr.aria-label]="'Hide password'"
+        [attr.aria-pressed]="hide"
+      >
+        <mat-icon>{{ hide ? "visibility_off" : "visibility" }}</mat-icon>
+      </button>
+      <mat-error *ngIf="passwordConfirm.errors?.['required']">{{
+        emptyErrorText
+      }}</mat-error>
+      <mat-error *ngIf="passwordConfirm.errors?.['minlength']">{{
+        passwordErrorText
+      }}</mat-error>      
+    </mat-form-field>
+    <div class="register-form__content__error" *ngIf="passwordConf">{{ passwordsErrorText }}</div>
+
+    <button mat-flat-button type="submit" color="primary">Register</button>
+    <a>
+      If you have an account go to
+      <a routerLink="/login" routerLinkActive="active">
+        <u class="register-form__content__link">login</u>
+      </a>
+    </a>
+  </form>
+</div>

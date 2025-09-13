@@ -1,0 +1,49 @@
+.register-form {
+  margin-top: 100px;
+  background-color: #424242;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+
+  p {
+    font-size: 30px;
+    color: whitesmoke;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    button {
+        width: 50%;
+    }
+
+    a {
+      margin-top: 20px;
+    }
+
+    &__link {
+      color: rgb(132, 132, 230);
+    }
+
+    &__link:active {
+      color: rgb(21, 21, 226);
+    }
+
+    &__error{
+      color: red;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 20px;
+    }
+  }
+
+  a {
+    text-decoration: none;
+    color: whitesmoke;
+  }
+}

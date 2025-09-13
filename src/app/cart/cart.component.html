@@ -1,0 +1,17 @@
+<div class="cart">
+  CART
+  <mat-list>
+    <div class="cart__names" *ngIf="cartItems.length > 0">
+      <p class="cart__names__title">Title</p>
+      <p class="cart__names__col">Price</p>
+      <p class="cart__names__col">Count</p>
+    </div>
+    <div *ngFor="let cartItem of cartItems">
+      <mat-list-item>
+        <app-cart-item [cartItem]="cartItem"></app-cart-item>
+      </mat-list-item>
+      <mat-divider></mat-divider>
+    </div>
+  </mat-list>
+  <button *ngIf="cartItems.length > 0" (click)="onCartClear()">Clear cart</button>
+</div>

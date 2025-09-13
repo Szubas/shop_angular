@@ -1,0 +1,26 @@
+<nav class="toolbar">
+  <mat-toolbar color="accent">
+    <a routerLink="/" routerLinkActive="active">Shop App</a>
+    <span class="example-spacer"></span>
+    <div class="example-button-row">
+      <a routerLink="/items" routerLinkActive="active">
+        <button mat-button>Items</button>
+      </a>
+      <a routerLink="/category" routerLinkActive="active">
+        <button mat-button>Category</button>
+      </a>
+      <a routerLink="/cart" routerLinkActive="active">
+        <button mat-button>Cart</button>
+      </a>
+      <a routerLink="/users" *ngIf="admin" routerLinkActive="active">
+        <button mat-button>Users</button>
+      </a>
+    </div>
+    <button mat-button *ngIf="checkUserState()" (click)="logout()">
+      Logout
+    </button>
+    <a routerLink="/my-profile" routerLinkActive="active">
+      <button mat-button class="account">My profile</button>
+    </a>
+  </mat-toolbar>
+</nav>
